@@ -1,0 +1,203 @@
+/* =========================================
+   ABOUT PAGE
+   ========================================= */
+.about-section {
+  background-color: var(--bg-white);
+  padding: var(--space-16) var(--space-6);
+  text-align: center;
+  border-top: 4px solid var(--primary-light);
+  box-shadow: var(--shadow-md);
+  margin: var(--space-12) auto;
+  max-width: 960px;
+  border-radius: var(--radius-xl);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--transition-normal);
+}
+
+.about-section:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Subtle decorative gradient behind the section */
+.about-section::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, var(--primary-50) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-section::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, var(--primary-50) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-container {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── About Heading ── */
+.about-section h2 {
+  font-size: var(--font-3xl);
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: var(--space-6);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.about-section .highlight {
+  color: var(--primary-light);
+  position: relative;
+  display: inline-block;
+}
+
+.about-section .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background-color: rgba(76, 175, 80, 0.18);
+  border-radius: 4px;
+  z-index: -1;
+  transition: height var(--transition-normal);
+}
+
+.about-section .highlight:hover::after {
+  height: 12px;
+  background-color: rgba(76, 175, 80, 0.25);
+}
+
+/* ── About Body Text ── */
+.about-section p {
+  font-size: var(--font-md);
+  color: var(--text-medium);
+  margin: var(--space-5) 0;
+  line-height: 1.85;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-section p strong {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+/* ── Slogan / Vision Box ── */
+.slogan-box {
+  background: linear-gradient(135deg, var(--bg-light) 0%, var(--primary-50) 100%);
+  padding: var(--space-10) var(--space-8);
+  border-radius: var(--radius-lg);
+  margin-top: var(--space-12);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--primary-100);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.slogan-box:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.slogan-box h3 {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: var(--space-6);
+  letter-spacing: -0.01em;
+}
+
+.slogan-box ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.slogan-box ul li {
+  font-style: italic;
+  font-size: var(--font-md);
+  margin: var(--space-5) 0;
+  color: var(--text-dark);
+  padding-left: 36px;
+  position: relative;
+  font-weight: 500;
+  text-align: left;
+  line-height: 1.7;
+  transition: transform var(--transition-normal);
+}
+
+.slogan-box ul li:hover {
+  transform: translateX(4px);
+}
+
+.slogan-box ul li::before {
+  content: "🌱";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.3rem;
+  transition: transform var(--transition-normal);
+}
+
+.slogan-box ul li:hover::before {
+  transform: translateY(-50%) scale(1.2);
+}
+
+.slogan-box ul li strong {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.slogan-box ul li q {
+  font-size: inherit;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .about-section {
+    padding: var(--space-10) var(--space-4);
+    margin: var(--space-6) var(--space-3);
+    border-radius: var(--radius-lg);
+  }
+
+  .about-section h2 {
+    font-size: var(--font-2xl);
+  }
+
+  .about-section p {
+    font-size: var(--font-base);
+    line-height: 1.75;
+  }
+
+  .slogan-box {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .slogan-box h3 {
+    font-size: var(--font-lg);
+  }
+
+  .slogan-box ul li {
+    font-size: var(--font-base);
+    padding-left: 30px;
+  }
+}
